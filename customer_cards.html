@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><p class="card-kicker">CARD SERVICES</p><h1 class="section-title">Your bank cards</h1><p class="muted">Debit and credit cards issued for {{ customer.full_name }}. Tap a card to turn it over.</p></div></div>
+<div class="card-fee-note"><strong>Card service fee: ₹25 per month</strong><span>Displayed as a project fee. No automatic deduction or real payment is made.</span></div>
+{% if hidden_count %}<div class="card-hidden-note">{{ hidden_count }} card(s) are currently unavailable. Please contact bank staff for assistance.</div>{% endif %}
+{% if cards %}<div class="bank-card-grid">
+{% for card in cards %}
+<div class="bank-card-wrap">
+<input class="card-flip-toggle" type="checkbox" id="flip-{{ card.card_type }}">
+<label class="bank-card-scene" for="flip-{{ card.card_type }}" aria-label="Flip {{ card.card_type|lower }} card">
+ <div class="bank-card-inner">
+  <section class="bank-card-face bank-card-front {{ 'debit-card' if card.card_type == 'DEBIT' else 'credit-card' }}">
+   <div class="card-topline"><span>G.P. AMBAD BANK</span><b>{{ card.card_type }} CARD</b></div>
+   <div class="chip-mark"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="card-number">0000 &nbsp; 0000 &nbsp; 0000 &nbsp; {{ card.last_four }}</div>
+   <div class="card-bottom"><div><small>CARD HOLDER</small><strong>{{ customer.full_name|upper }}</strong></div><div><small>VALID THRU</small><strong>{{ card.expiry }}</strong></div><b class="card-network">◉◉</b></div>
+  </section>
+  <section class="bank-card-face bank-card-back {{ 'debit-card' if card.card_type == 'DEBIT' else 'credit-card' }}">
+   <div class="magnetic-strip"></div><p class="card-back-copy">For assistance, contact G.P. Ambad Bank support.</p><div class="signature-strip"><span>AUTHORIZED SIGNATURE</span><b>•••</b></div><div class="card-back-footer">9529401146 <span>DEMO CARD · NOT VALID FOR PAYMENTS</span></div>
+  </section>
+ </div>
+</label>
+<div class="card-flip-hint">{{ card.card_type|title }} card · click to flip</div>
+</div>
+{% endfor %}
+</div>{% else %}<div class="empty-card-state"><strong>No cards are currently available.</strong><p>Contact bank staff if you think this is a mistake.</p></div>{% endif %}
+<p class="card-safety-note">The full numbers shown are dummy demonstration numbers only (0000 0000 0000 XXXX). They cannot be used for payments. Real card numbers, CVV and PIN details are never stored or displayed.</p>
+{% endblock %}

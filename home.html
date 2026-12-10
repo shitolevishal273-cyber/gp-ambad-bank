@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% block content %}
+<section class="home-layout">
+ <div class="hero-panel">
+  <div class="hero-globe"></div><div class="hero-rings"><div class="hero-seal"><span>GP</span><small>AMBAD BANK</small></div><div class="seal-orbit orbit-a"></div><div class="seal-orbit orbit-b"></div></div>
+  <div class="hero-copy"><span class="hero-eyebrow">WELCOME TO G.P. AMBAD BANK</span><h1>Your Dreams.<br>Our <em>Support.</em></h1><p>Experience simple, secure<br>and smart banking.</p><a class="hero-link" href="{{ url_for('customer_login') }}">Explore banking <b>→</b></a>
+   <div class="hero-benefits"><span>♢ <small>Safe &amp; Secure</small></span><span>◷ <small>24×7 Access</small></span><span>↯ <small>Fast Transactions</small></span><span>☏ <small>Dedicated Support</small></span></div>
+  </div><div class="hero-ribbon"></div><div class="hero-dots"><b></b><i></i><i></i><i></i></div>
+ </div>
+ <aside class="login-stack">
+  <article class="login-panel personal"><div class="login-icon">♙</div><div class="login-content"><h2>PERSONAL BANKING</h2><p>Access your accounts &amp; services</p><a class="login-button" href="{{ url_for('customer_login') }}">▣ &nbsp; LOGIN</a><div class="login-small"><a href="{{ url_for('customer_login') }}">♧ &nbsp; New User? &nbsp; Register / Sign in</a><a href="{{ url_for('customer_login') }}">⌕ &nbsp; Forgot Username / Password?</a></div></div></article>
+  <article class="login-panel staff"><div class="login-icon">♟</div><div class="login-content"><h2>STAFF / ADMIN LOGIN</h2><p>Banking operations portal</p><a class="login-button" href="{{ url_for('login') }}">▣ &nbsp; LOGIN</a><div class="login-small"><a href="{{ url_for('login') }}">⌕ &nbsp; Staff access</a></div></div></article>
+  <article class="quick-panel"><strong>Quick Links</strong><div><a href="#offers">₹ Interest &amp; Offers</a><a href="#services">▦ Services</a><a href="#care">? FAQs / Help</a></div></article>
+ </aside>
+</section>
+<section class="home-ad-rotator" aria-label="Banking highlights" data-ad-rotator>
+ <div class="ad-slide is-active" data-ad-slide>
+  <div class="ad-copy"><span class="ad-kicker">PERSONAL BANKING</span><h2>Make room for your next big plan.</h2><p>Explore convenient account services and simple digital banking.</p><a href="{{ url_for('customer_login') }}">Explore personal banking <b>→</b></a></div><div class="ad-art ad-art-home"><span>⌂</span><i></i><b></b></div>
+ </div>
+ <div class="ad-slide" data-ad-slide>
+  <div class="ad-copy"><span class="ad-kicker">SMART SAVINGS</span><h2>Small steps. Brighter tomorrows.</h2><p>Discover the fixed-deposit feature and plan your savings journey.</p><a href="{{ url_for('customer_login') }}">Explore fixed deposits <b>→</b></a></div><div class="ad-art ad-art-savings"><span>₹</span><i></i><b></b></div>
+ </div>
+ <div class="ad-slide" data-ad-slide>
+  <div class="ad-copy"><span class="ad-kicker">SECURE DIGITAL ACCESS</span><h2>Your banking, in your hands.</h2><p>Review transactions, transfer funds and view your card wallet.</p><a href="{{ url_for('customer_login') }}">Sign in to your account <b>→</b></a></div><div class="ad-art ad-art-digital"><span>✧</span><i></i><b></b></div>
+ </div>
+ <div class="banking-person" aria-label="Animated banking assistant holding cash, a laptop and a phone">
+  <div class="person-glow"></div><div class="person-orbit"></div>
+  <div class="person-head"><span class="person-hair"></span><span class="person-eye eye-left"></span><span class="person-eye eye-right"></span><span class="person-smile"></span></div>
+  <div class="person-neck"></div><div class="person-body"><span class="person-shirt-mark">GP</span></div>
+  <div class="person-arm person-arm-left"></div><div class="person-arm person-arm-right"></div><div class="person-hand"></div>
+  <div class="person-prop" data-person-prop><span data-person-symbol>₹</span><small data-person-label>SMART BANKING</small></div>
+  <div class="person-caption">Your friendly banking guide</div>
+ </div>
+ <div class="ad-controls"><div class="ad-dots" aria-label="Choose promotion"><button type="button" class="is-active" data-ad-dot aria-label="Promotion 1"></button><button type="button" data-ad-dot aria-label="Promotion 2"></button><button type="button" data-ad-dot aria-label="Promotion 3"></button></div><div class="ad-arrows"><button type="button" data-ad-prev aria-label="Previous promotion">‹</button><button type="button" data-ad-next aria-label="Next promotion">›</button></div><span class="ad-auto-label">AUTO-SLIDING HIGHLIGHTS</span></div>
+</section>
+<section class="promo-grid" id="offers">
+ <article class="promo-card loan-promo"><div><span>PERSONAL LOAN</span><h2>Make your plans happen!</h2><p>Explore loan services for your<br>personal and family needs.</p><a href="{{ url_for('customer_login') }}">APPLY / EXPLORE NOW <b>→</b></a></div><div class="promo-visual loan-visual">₹<small>LOAN</small></div><div class="promo-rate">Flexible<br><strong>Loan Options</strong><small>Demo service</small></div></article>
+ <article class="promo-card fd-promo"><div><span>FIXED DEPOSIT</span><h2>Save today.<br>Grow tomorrow.</h2><p>Plan your savings with a<br>fixed deposit account.</p><a href="{{ url_for('customer_login') }}">OPEN FD / EXPLORE <b>→</b></a></div><div class="promo-visual fd-visual">◈<small>SAVE</small></div><div class="promo-rate">Plan for<br><strong>Your Future</strong><small>Demo service</small></div></article>
+</section>
+<section class="services-section" id="services"><div class="section-heading"><span></span><h2>OUR BANKING SERVICES</h2><span></span></div><div class="service-grid">
+ <a href="{{ url_for('customer_login') }}"><b>▤</b><small>Accounts</small></a><a href="{{ url_for('customer_login') }}"><b>⇄</b><small>Fund Transfer</small></a><a href="{{ url_for('customer_login') }}"><b>▧</b><small>Transactions</small></a><a href="{{ url_for('customer_login') }}"><b>◈</b><small>Fixed Deposit</small></a><a href="{{ url_for('customer_login') }}"><b>₹</b><small>Loans</small></a><a href="{{ url_for('customer_login') }}"><b>▱</b><small>Cards</small></a><a href="{{ url_for('customer_login') }}"><b>▤</b><small>Statements</small></a><a href="#care"><b>♧</b><small>Insurance</small></a><a href="#services"><b>▣</b><small>Recharge</small></a><a href="#services"><b>▦</b><small>More Services</small></a>
+ </div></section>
+<section class="bottom-grid" id="about"><article class="why-panel"><div><span>WHY BANK WITH US?</span><p>✓ &nbsp; Simple banking experience</p><p>✓ &nbsp; Clear transaction records</p><p>✓ &nbsp; Customer-focused services</p><p>✓ &nbsp; Convenient digital access</p></div><div class="shield-art">♙<small>SECURE</small></div></article>
+ <article class="notice-panel"><h3>♟ &nbsp; IMPORTANT ANNOUNCEMENT</h3><p>✓ &nbsp; Never share your password, OTP or account details.</p><p>✓ &nbsp; Keep your customer login credentials private.</p><p>✓ &nbsp; Review your transactions regularly.</p><p>✓ &nbsp; This website is an educational banking project.</p><a href="{{ url_for('customer_login') }}">Access customer banking&nbsp; ›</a></article>
+ <article class="care-panel" id="care"><div class="care-icon">☏</div><div><h3>CUSTOMER CARE</h3><strong><a href="tel:9529401146">9529401146</a></strong><p>Call our customer support team for assistance.</p><small>Customer support contact</small></div></article></section>
+<p class="demo-disclaimer">G.P. Ambad Bank is a student project. Loan and fixed-deposit promotions are illustrative only; no real interest rates, returns or financial offers are provided.</p>
+{% endblock %}

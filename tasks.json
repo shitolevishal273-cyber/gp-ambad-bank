@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install project requirements",
+      "type": "shell",
+      "command": "py -m pip install -r requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run G.P. Ambad Bank",
+      "type": "shell",
+      "command": "py app.py",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

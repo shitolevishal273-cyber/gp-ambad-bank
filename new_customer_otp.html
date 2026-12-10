@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><p class="card-kicker">ACCOUNT SECURITY · OTP CHECK</p><h1 class="section-title">Verify customer account opening</h1><p class="muted">Enter the six-digit verification code to finish creating this account.</p></div></div>
+<section class="form-panel otp-panel"><h2>One-time password verification</h2><p>The code is valid for five minutes. In this college project, the code is shown below instead of being sent by SMS.</p>
+<form method="post" class="data-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="field"><label>6-digit OTP *</label><input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" required autofocus placeholder="Enter OTP"></div><button class="btn">Verify OTP and open account</button> <a class="btn btn-light" href="{{ url_for('new_customer') }}">Cancel</a></form>
+<div class="demo-otp"><b>Demo OTP: {{ demo_otp }}</b><small>Simulation only. No real SMS is sent.</small></div></section>
+{% endblock %}
