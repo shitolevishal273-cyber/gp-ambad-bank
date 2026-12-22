@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><p class="card-kicker">ACCOUNT SECURITY · STEP 2 OF 2</p><h1 class="section-title">Verify customer phone</h1><p class="muted">Enter the one-time password to finish opening this customer account.</p></div></div>
+<section class="form-panel otp-card"><h2>One-time password verification</h2><p>Customer: <b>{{ pending.full_name }}</b></p><p>Phone: <b>{{ pending.phone }}</b></p><p>Account details will be saved only after the OTP is verified.</p>
+<form method="post" class="data-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="verify_otp" value="1"><div class="field"><label>Enter 6-digit OTP *</label><input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" required autofocus placeholder="Enter OTP"></div><div class="form-actions"><button class="btn">Verify OTP &amp; Create Account</button><a class="btn btn-light" href="{{ url_for('new_customer') }}">Cancel</a></div></form>
+<div class="demo-otp"><b>College demo OTP: {{ demo_otp }}</b><small>Simulation only: no SMS is sent. OTP expires in 5 minutes.</small></div></section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><p class="card-kicker">SECURITY CHECK · STEP 2 OF 2</p><h1 class="section-title">Verify your transfer</h1><p class="muted">Enter the one-time password generated for this demonstration.</p></div></div>
+<div class="grid">
+<section class="form-panel"><h2>Transfer confirmation</h2><p><b>To account:</b> {{ pending.receiver_account }}</p><p><b>Amount:</b> <span class="balance">{{ pending.amount_cents|money }}</span></p><p><b>Reference note:</b> {{ pending.note or 'Not provided' }}</p>
+<form method="post" class="data-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="field"><label>6-digit OTP *</label><input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus placeholder="Enter OTP"></div><button class="btn">Verify and transfer</button> <a class="btn btn-light" href="{{ url_for('customer_transfer') }}">Cancel</a></form>
+<div class="demo-otp"><b>College demo OTP: {{ demo_otp }}</b><small>This code is displayed only to demonstrate the flow. No SMS is sent.</small></div></section></div>
+{% endblock %}

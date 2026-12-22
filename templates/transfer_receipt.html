@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="login-box form-panel">
+<p class="card-kicker">TRANSFER CONFIRMATION</p><h1 class="section-title">Transfer receipt</h1>
+<p class="balance">{{ transfer.amount_cents|money }}</p>
+<p><b>Status:</b> Completed</p><p><b>Reference number:</b> {{ transfer.reference }}</p>
+<p><b>From:</b> {{ transfer.sender_name }} ({{ transfer.sender_account }})</p>
+<p><b>To:</b> {{ transfer.receiver_name }} ({{ transfer.receiver_account }})</p>
+<p><b>Date:</b> {{ transfer.created_at }}</p>
+{% if current_account == transfer.sender_account %}<p><b>Your balance after transfer:</b> {{ transfer.sender_balance_after_cents|money }}</p>{% else %}<p><b>Your balance after transfer:</b> {{ transfer.receiver_balance_after_cents|money }}</p>{% endif %}
+<p class="form-disclaimer">This receipt confirms a simulated transaction in a college demonstration project, not a real bank transfer.</p>
+<button class="btn" onclick="window.print()">Print receipt</button> <a class="btn btn-light" href="{{ url_for('my_account') }}">Back to my account</a>
+</div>
+{% endblock %}

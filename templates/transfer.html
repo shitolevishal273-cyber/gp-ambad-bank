@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading"><div><p class="card-kicker">CUSTOMER ONLINE BANKING</p><h1 class="section-title">Transfer money</h1><p class="muted">Send demonstration funds to another G.P. Ambad Bank customer.</p></div></div>
+<div class="stats-grid"><div class="stat-card"><span class="stat-label">YOUR AVAILABLE BALANCE</span><strong>{{ sender.balance_cents|money }}</strong><span class="stat-foot">{{ sender.full_name }} · {{ sender.account_number }}</span></div></div>
+<form method="post" class="form-panel" autocomplete="off">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="form-grid">
+<div class="field field-wide"><label>Receiver account number *</label><input name="receiver_account" required inputmode="numeric" placeholder="Enter receiver's account number"></div>
+<div class="field"><label>Amount (₹) *</label><input name="amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 500.00"></div>
+<div class="field"><label>Remark (optional)</label><input name="note" maxlength="120" placeholder="e.g. College fee"></div>
+</div>
+<div class="form-actions"><a class="btn btn-light" href="{{ url_for('my_account') }}">Cancel</a><button class="btn" type="submit">Review and transfer</button></div>
+<p class="form-disclaimer">Educational simulation only. Transfers use sample balances and do not move real money. Verify the receiver account number before submitting.</p>
+</form>
+{% endblock %}
